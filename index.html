@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Cutie 💕</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --rose: #c8526a;
+        --blush: #f5c6d0;
+        --deep: #1a0a10;
+        --cream: #fdf6f0;
+        --gold: #d4a96a;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--deep);
+        color: var(--cream);
+        font-family: "Lato", sans-serif;
+        font-weight: 300;
+        overflow-x: hidden;
+      }
+
+      .petals-canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .petal {
+        position: absolute;
+        top: -40px;
+        font-size: 1.1rem;
+        opacity: 0;
+        animation: fall linear infinite;
+      }
+      @keyframes fall {
+        0% {
+          opacity: 0;
+          transform: translateY(0) rotate(0deg);
+        }
+        10% {
+          opacity: 0.7;
+        }
+        90% {
+          opacity: 0.4;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(105vh) rotate(360deg);
+        }
+      }
+
+      .hero {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        background: radial-gradient(
+          ellipse at 50% 60%,
+          #3d0e1f 0%,
+          var(--deep) 70%
+        );
+      }
+      .hero-tag {
+        font-size: 0.7rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 1.8rem;
+        opacity: 0;
+        animation: fadeUp 1s 0.3s forwards;
+      }
+      .hero-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3.5rem, 12vw, 8rem);
+        font-weight: 300;
+        font-style: italic;
+        line-height: 1;
+        background: linear-gradient(135deg, #f5c6d0, #c8526a, #f5c6d0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        opacity: 0;
+        animation: fadeUp 1s 0.6s forwards;
+      }
+      .hero-sub {
+        margin-top: 1.2rem;
+        font-size: 1rem;
+        letter-spacing: 0.2em;
+        color: #b89fa8;
+        opacity: 0;
+        animation: fadeUp 1s 0.9s forwards;
+      }
+      .hero-heart {
+        margin-top: 2.5rem;
+        font-size: 2rem;
+        opacity: 0;
+        animation:
+          fadeUp 1s 1.1s forwards,
+          heartbeat 1.6s 2s infinite;
+      }
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        14% {
+          transform: scale(1.2);
+        }
+        28% {
+          transform: scale(1);
+        }
+        42% {
+          transform: scale(1.15);
+        }
+        70% {
+          transform: scale(1);
+        }
+      }
+      .scroll-hint {
+        position: absolute;
+        bottom: 2.5rem;
+        font-size: 0.65rem;
+        letter-spacing: 0.3em;
+        color: #7a5560;
+        text-transform: uppercase;
+        opacity: 0;
+        animation:
+          fadeUp 1s 1.8s forwards,
+          bounce 2s 3s infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(6px);
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      section {
+        position: relative;
+        z-index: 1;
+        padding: 7rem 1.5rem;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .section-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .section-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(to right, var(--rose), transparent);
+      }
+      .section-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 6vw, 3.2rem);
+        font-weight: 300;
+        font-style: italic;
+        line-height: 1.2;
+        margin-bottom: 2.5rem;
+        color: var(--blush);
+      }
+      .section-title span {
+        color: var(--rose);
+      }
+
+      .apology-card {
+        background: linear-gradient(
+          135deg,
+          rgba(200, 82, 106, 0.08),
+          rgba(26, 10, 16, 0.5)
+        );
+        border: 1px solid rgba(200, 82, 106, 0.2);
+        border-radius: 2px;
+        padding: 3rem 2.5rem;
+        line-height: 2;
+        font-size: 1rem;
+        color: #d4b8c0;
+        position: relative;
+        overflow: hidden;
+      }
+      .apology-card::before {
+        content: "\201C";
+        font-family: "Cormorant Garamond", serif;
+        font-size: 8rem;
+        line-height: 1;
+        color: rgba(200, 82, 106, 0.12);
+        position: absolute;
+        top: -1rem;
+        left: 1rem;
+        pointer-events: none;
+      }
+      .apology-card p {
+        margin-bottom: 1.4rem;
+      }
+      .apology-card p:last-child {
+        margin-bottom: 0;
+      }
+      .apology-card .highlight {
+        color: var(--blush);
+        font-style: italic;
+      }
+      .apology-card .nepali {
+        color: var(--rose);
+        font-style: italic;
+        font-size: 0.95rem;
+      }
+
+      .reasons-grid {
+        display: grid;
+        gap: 1.2rem;
+      }
+      .reason-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.2rem;
+        background: rgba(200, 82, 106, 0.05);
+        border-left: 2px solid var(--rose);
+        padding: 1.4rem 1.6rem;
+        border-radius: 0 2px 2px 0;
+        transition:
+          background 0.3s,
+          transform 0.3s;
+      }
+      .reason-card:hover {
+        background: rgba(200, 82, 106, 0.1);
+        transform: translateX(6px);
+      }
+      .reason-num {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        font-style: italic;
+        color: rgba(200, 82, 106, 0.4);
+        line-height: 1;
+        min-width: 2rem;
+      }
+      .reason-text {
+        font-size: 0.97rem;
+        line-height: 1.8;
+        color: #c9aeb7;
+        padding-top: 0.3rem;
+      }
+      .reason-text strong {
+        color: var(--blush);
+        font-weight: 400;
+      }
+
+      .divider {
+        text-align: center;
+        padding: 1rem 0;
+        color: var(--rose);
+        font-size: 1.2rem;
+        letter-spacing: 1rem;
+        opacity: 0.4;
+      }
+
+      .promises-wrap {
+        display: grid;
+        gap: 1rem;
+      }
+      .promise-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.3rem 1.5rem;
+        background: rgba(212, 169, 106, 0.05);
+        border: 1px solid rgba(212, 169, 106, 0.12);
+        border-radius: 2px;
+        transition: background 0.3s;
+      }
+      .promise-item:hover {
+        background: rgba(212, 169, 106, 0.09);
+      }
+      .promise-icon {
+        font-size: 1.1rem;
+        margin-top: 0.1rem;
+      }
+      .promise-text {
+        font-size: 0.96rem;
+        line-height: 1.8;
+        color: #c9aeb7;
+      }
+      .promise-text strong {
+        color: #e8d0a0;
+        font-weight: 400;
+      }
+
+      .closing {
+        text-align: center;
+        padding: 6rem 1.5rem 8rem;
+        background: radial-gradient(
+          ellipse at 50% 80%,
+          #2a0c16 0%,
+          var(--deep) 70%
+        );
+        position: relative;
+        z-index: 1;
+      }
+      .closing-quote {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.6rem, 5vw, 2.6rem);
+        font-style: italic;
+        font-weight: 300;
+        line-height: 1.5;
+        color: var(--blush);
+        max-width: 600px;
+        margin: 0 auto 2rem;
+      }
+      .closing-sig {
+        font-size: 0.75rem;
+        letter-spacing: 0.3em;
+        color: #7a5560;
+        text-transform: uppercase;
+        margin-top: 3rem;
+      }
+      .closing-sig span {
+        color: var(--rose);
+      }
+      .big-heart {
+        font-size: 3rem;
+        display: block;
+        margin: 2rem auto 0;
+        animation: heartbeat 1.6s infinite;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 500px) {
+        .apology-card {
+          padding: 2rem 1.5rem;
+        }
+        section {
+          padding: 5rem 1.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="petals-canvas" id="petals"></div>
+
+    <div class="hero">
+      <p class="hero-tag">A message from the heart</p>
+      <h1 class="hero-name">Sweichha</h1>
+      <p class="hero-sub">
+        my cutie &nbsp;·&nbsp; my strength &nbsp;·&nbsp; my home
+      </p>
+      <div class="hero-heart">🌹</div>
+      <p class="scroll-hint">scroll down ↓</p>
+    </div>
+
+    <section>
+      <div class="reveal">
+        <p class="section-label">from the bottom of my heart</p>
+        <h2 class="section-title">
+          I am <span>sorry,</span><br />my little cutie princess
+        </h2>
+      </div>
+      <div class="apology-card reveal">
+        <p>
+          I don't even know where to begin, but the very first thing I need you
+          to know is —
+          <span class="highlight"
+            >I am sorry. Truly, deeply, from every corner of my heart.</span
+          >
+        </p>
+        <p>
+          I messed up. And I know it. I am not writing this to defend myself or
+          to make excuses. I am writing this because I genuinely feel terrible
+          for hurting you — the one person who never deserved to be hurt by me.
+        </p>
+        <p>
+          What I did — blocking you without listening, shutting you out instead
+          of hearing you — that was wrong. There is no other word for it. You
+          were trying to speak, trying to explain, and I let my emotions take
+          over my mind. I reacted without thinking. I let jealousy and
+          overthinking blind me from the one person who has always been in my
+          corner.
+        </p>
+        <p class="nepali">
+          Ma galat thiye. Tyo bela maile j garye, Tyo sahi thiyena sorry.
+        </p>
+        <p>
+          You never deserved that confusion. You never deserved to be blocked,
+          silenced, or made to feel like your words didn't matter. They do.
+          <span class="highlight">You matter more than I ever showed.</span>
+        </p>
+        <p>
+          I am not asking you to forget. I am asking you with everything I have
+          to forgive me. And to believe that the person writing this has
+          genuinely understood what he lost, and what he almost destroyed.
+        </p>
+        <p style="color: var(--blush); font-style: italic">
+          Malai maaf gardeu, cutie. Please. 🥺
+        </p>
+      </div>
+    </section>
+
+    <div class="divider">· · · ♥ · · ·</div>
+
+    <section>
+      <div class="reveal">
+        <p class="section-label">why i love you</p>
+        <h2 class="section-title">
+          The reasons are <span>endless —</span><br />but here are a few
+        </h2>
+      </div>
+      <div class="reasons-grid">
+        <div class="reason-card reveal">
+          <span class="reason-num">01</span>
+          <p class="reason-text">
+            <strong>You are my motivation.</strong> On the days I feel like
+            giving up, something about knowing you're there makes me keep going.
+            You push me to be better without even trying.
+          </p>
+        </div>
+        <div class="reason-card reveal">
+          <span class="reason-num">02</span>
+          <p class="reason-text">
+            <strong>You are my strength.</strong> Not just a word I use — I
+            actually feel it. When life feels heavy, you are the reason I stand
+            back up.
+          </p>
+        </div>
+        <div class="reason-card reveal">
+          <span class="reason-num">03</span>
+          <p class="reason-text">
+            <strong>You understand me like no one else does.</strong> Even
+            through texts, even without words you just get me. That is something
+            rare and I don't take it lightly.
+          </p>
+        </div>
+        <div class="reason-card reveal">
+          <span class="reason-num">04</span>
+          <p class="reason-text">
+            <strong>You are family oriented and full of love.</strong> The way
+            you value family, the way you care it shows the kind of person you
+            are, and it's one of the most beautiful things about you.
+          </p>
+        </div>
+        <div class="reason-card reveal">
+          <span class="reason-num">05</span>
+          <p class="reason-text">
+            <strong>You are my home.</strong> Not a place a feeling. Wherever
+            you are, that's where I feel safe, calm, and complete.
+          </p>
+        </div>
+        <div class="reason-card reveal">
+          <span class="reason-num">06</span>
+          <p class="reason-text">
+            <strong>You stayed.</strong> Through my flaws, my overthinking, my
+            immaturity you stayed longer than anyone else would have. That means
+            the world to me, cutie. 🥺
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider">· · · ♥ · · ·</div>
+
+    <section>
+      <div class="reveal">
+        <p class="section-label">my promises to you</p>
+        <h2 class="section-title">
+          Not just words<br /><span>actions you will see</span>
+        </h2>
+      </div>
+      <div class="promises-wrap">
+        <div class="promise-item reveal">
+          <p class="promise-text">
+            <strong>I will always listen first.</strong> Before reacting, before
+            assuming I will hear you out fully. Your words will never be
+            dismissed or blocked again. Ever.
+          </p>
+        </div>
+        <div class="promise-item reveal">
+          <p class="promise-text">
+            <strong>I will control my jealousy and overthinking.</strong> I
+            understand now that my insecurity was hurting us. I will work on
+            this for you, for us, and for myself.
+          </p>
+        </div>
+        <div class="promise-item reveal">
+          <p class="promise-text">
+            <strong>I will communicate, not shut down.</strong> When something
+            bothers me, I will talk to you calmly — not disappear, not block,
+            not react out of emotion.
+          </p>
+        </div>
+        <div class="promise-item reveal">
+          <p class="promise-text">
+            <strong>I will protect what we have.</strong> I will treat this
+            relationship — and you — as something precious, because that's
+            exactly what you are.
+          </p>
+        </div>
+        <div class="promise-item reveal">
+          <p class="promise-text">
+            <strong>I will treat you like my princess.</strong> Not just on good
+            days — on every day. You deserve to feel loved, respected, and
+            valued consistently.
+          </p>
+        </div>
+        <div class="promise-item reveal">
+          <p class="promise-text">
+            <strong>I will grow — not just promise.</strong> I know sorry alone
+            doesn't fix things. So I am committed to showing you the change
+            through my actions, day by day.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="closing">
+      <p class="closing-quote reveal">
+        "I'm not asking you to forget everything. I'm asking you to believe that
+        I finally understand and that you are worth every effort to become
+        better."
+      </p>
+      <p
+        class="closing-quote reveal"
+        style="
+          font-size: clamp(1.1rem, 3vw, 1.6rem);
+          color: #b89fa8;
+          margin-top: 1.5rem;
+        "
+      >
+        I ready to lose everything except you. You are my strength, my home, my
+        safe place my cutie. 🥺❤️
+      </p>
+      <span class="big-heart reveal">❤️</span>
+      <p class="closing-sig reveal" style="margin-top: 3rem">
+        With all my heart &nbsp;·&nbsp; <span>Pratyush</span>
+      </p>
+      <p
+        class="closing-sig reveal"
+        style="
+          margin-top: 0.8rem;
+          font-size: 0.65rem;
+          letter-spacing: 0.2em;
+          color: #4a2d38;
+        "
+      >
+        made for the one who deserves the world
+      </p>
+    </div>
+
+    <script>
+      const canvas = document.getElementById("petals");
+      const emojis = ["🌸", "🌹", "🥀", "✨", "💕", "🌷"];
+      for (let i = 0; i < 22; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.fontSize = 0.7 + Math.random() * 0.9 + "rem";
+        p.style.animationDuration = 8 + Math.random() * 14 + "s";
+        p.style.animationDelay = Math.random() * 12 + "s";
+        canvas.appendChild(p);
+      }
+
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), 80);
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      reveals.forEach((r) => observer.observe(r));
+    </script>
+  </body>
+</html>
